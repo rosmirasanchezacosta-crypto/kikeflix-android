@@ -12161,22 +12161,47 @@ setInterval(function() {
   });
 
   function cargarFeedEtiqueta(etiqueta, cb){
-    var url = 'https://kikeflixtv.blogspot.com/feeds/posts/default/-/' + encodeURIComponent(etiqueta) + '?alt=json';
-    fetch(url, { cache: 'no-store' })
-      .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function(data){
+    var cbName = 'kfPromoCb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+    var finished = false;
+    var script = document.createElement('script');
+    var timer = null;
+
+    function limpiar(){
+      if(timer){ clearTimeout(timer); timer = null; }
+      try { delete window[cbName]; } catch(e){ window[cbName] = undefined; }
+      if(script && script.parentNode){ script.parentNode.removeChild(script); }
+    }
+    function finalizar(err, data){
+      if(finished) return;
+      finished = true;
+      limpiar();
+      cb(err, data);
+    }
+
+    window[cbName] = function(data){
+      try {
         var entries = data && data.feed && data.feed.entry;
         if(entries && entries.length){
           var p = entries[0];
-          cb(null, {
+          finalizar(null, {
             titulo: (p.title && p.title.$t) || 'Anuncio',
             contenido: (p.content && p.content.$t) || (p.summary && p.summary.$t) || ''
           });
         } else {
-          cb(null, null);
+          finalizar(null, null);
         }
-      })
-      .catch(function(err){ cb(err, null); });
+      } catch(e){
+        finalizar(e, null);
+      }
+    };
+
+    script.async = true;
+    script.src = 'https://kikeflixtv.blogspot.com/feeds/posts/default/-/' +
+      encodeURIComponent(etiqueta) +
+      '?alt=json-in-script&max-results=1&callback=' + cbName + '&_=' + Date.now();
+    script.onerror = function(){ finalizar(new Error('JSONP load failed'), null); };
+    timer = setTimeout(function(){ finalizar(new Error('JSONP timeout'), null); }, 12000);
+    (document.head || document.body || document.documentElement).appendChild(script);
   }
   function vincularAutoCierrePromo(){
     clearTimeout(promoTimer);
