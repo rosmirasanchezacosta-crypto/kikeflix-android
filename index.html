@@ -12373,14 +12373,14 @@ setInterval(function() {
     overflow-x: hidden;
   }
 
-  /* 1. Barra superior en 2 filas: arriba Logo+KikeFlix y Perfil | abajo 6 botones grandes */
+  /* ===== 1. BARRA SUPERIOR (espacio para señal/hora + 2 filas) ===== */
   header.top {
     display: grid !important;
     grid-template-columns: repeat(6, 1fr) !important;
     grid-template-rows: auto auto !important;
     align-items: center !important;
     gap: 8px 6px !important;
-    padding: 8px 10px !important;
+    padding: max(32px, env(safe-area-inset-top)) 10px 8px !important;
   }
   header.top .brand {
     grid-row: 1 !important;
@@ -12436,9 +12436,9 @@ setInterval(function() {
     bottom: -1px !important;
   }
 
-  /* 2. Hero banner: texto claro, flechas fuera del texto, botones en fila */
+  /* ===== 2. HOME: HERO, CATÁLOGO Y TARJETAS ===== */
   .hero {
-    min-height: 270px !important;
+    min-height: 265px !important;
     padding: 18px 34px 24px !important;
   }
   .hero .copy {
@@ -12495,27 +12495,135 @@ setInterval(function() {
   .hero-arrow.prev { left: 4px !important; }
   .hero-arrow.next { right: 4px !important; }
 
-  /* 3. Catálogo y espacio inferior para la burbuja del chat */
   .status {
     padding: 8px 12px !important;
     font-size: 11px !important;
   }
   #catalogo {
-    padding-bottom: 72px !important;
+    padding-bottom: 82px !important;
   }
   #catalogo .search {
     margin-right: 10px !important;
   }
+  .search.active {
+    width: calc(100vw - 24px) !important;
+    max-width: 320px !important;
+  }
+  .section {
+    margin: 14px 0 0 !important;
+  }
+  .section .head {
+    padding: 0 12px !important;
+  }
   .section .head h2 {
-    font-size: 18px !important;
+    font-size: 17px !important;
   }
   .card {
     flex-basis: 108px !important;
   }
+  .copyright-kikeflix {
+    padding: 16px 12px 84px !important;
+    font-size: 11px !important;
+  }
 
-  /* 4. KikeMusic: iframe a pantalla completa del recuadro + controles ordenados */
+  /* ===== 3. CANALES VIP (#seccion-vip) Y +18 (#seccion-1) ===== */
+  #seccion-vip, #seccion-1 {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    padding-bottom: 82px !important;
+  }
+  #seccion-vip .tv-vip-toolbar,
+  #seccion-1 .tv-18-toolbar {
+    padding: 10px !important;
+    gap: 8px !important;
+    flex-wrap: wrap !important;
+  }
+  #seccion-vip .tv-vip-title,
+  #seccion-1 .tv-18-title {
+    font-size: 16px !important;
+  }
+  #seccion-vip .tv-vip-cats,
+  #seccion-1 .tv-18-cats {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scrollbar-width: none;
+    gap: 6px !important;
+    padding-bottom: 4px !important;
+  }
+  #seccion-vip .tv-vip-cat,
+  #seccion-1 .tv-18-cat {
+    font-size: 11.5px !important;
+    padding: 6px 10px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  #seccion-vip .tv-vip-layout,
+  #seccion-1 .tv-18-layout {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+  #seccion-vip .tv-vip-list-col,
+  #seccion-1 .tv-18-list-col {
+    height: 250px !important;
+    min-height: 190px !important;
+  }
+  #seccion-vip .tv-vip-row,
+  #seccion-1 .tv-18-row {
+    padding: 7px 8px !important;
+    gap: 8px !important;
+  }
+  #seccion-vip .tv-vip-stage,
+  #seccion-1 .tv-18-stage {
+    position: relative !important;
+    width: 100% !important;
+    aspect-ratio: 16 / 9 !important;
+  }
+  #seccion-vip #tv-vip-iframe,
+  #seccion-1 #tv-18-iframe {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+  #seccion-vip .tv-vip-hud,
+  #seccion-1 .tv-18-hud {
+    top: 6px !important;
+    left: 6px !important;
+    max-width: calc(100% - 12px) !important;
+    font-size: 9.5px !important;
+    padding: 3px 8px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  #seccion-vip .tv-vip-epg-box,
+  #seccion-1 .tv-18-info-box {
+    padding: 10px !important;
+  }
+  #seccion-vip .tv-vip-actions,
+  #seccion-1 .tv-18-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+  #seccion-vip .tv-vip-btn,
+  #seccion-1 .tv-18-btn {
+    padding: 8px 10px !important;
+    font-size: 11.5px !important;
+    flex: 1 1 auto !important;
+    text-align: center !important;
+  }
+
+  /* ===== 4. KIKEMUSIC (#seccion-2) ===== */
   #seccion-2 {
-    padding-bottom: 76px !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    padding-bottom: 82px !important;
+  }
+  #seccion-2 .tv-music-list-col {
+    height: 240px !important;
+    min-height: 190px !important;
   }
   #seccion-2 .tv-music-stage {
     position: relative !important;
@@ -12585,7 +12693,199 @@ setInterval(function() {
     gap: 6px !important;
   }
 
-  /* 5. Burbuja de chat más compacta */
+  /* ===== 5. CANALES TV (#seccion-3) ===== */
+  #seccion-3 {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    padding-bottom: 82px !important;
+  }
+  #seccion-3 .tv-ch-toolbar {
+    padding: 10px !important;
+    gap: 8px !important;
+    flex-wrap: wrap !important;
+  }
+  #seccion-3 .tv-ch-title-wrap h1 {
+    font-size: 17px !important;
+  }
+  #seccion-3 .tv-ch-tools-right {
+    width: 100% !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  #seccion-3 .tv-ch-search-wrap {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+  }
+  #seccion-3 .tv-ch-workspace {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+  #seccion-3 .tv-ch-guide-pane {
+    max-height: 260px !important;
+  }
+  #seccion-3 .tv-ch-row {
+    padding: 7px 8px !important;
+    gap: 8px !important;
+  }
+  #seccion-3 .tv-ch-logo {
+    width: 40px !important;
+    height: 40px !important;
+  }
+  #seccion-3 .tv-ch-video-box {
+    position: relative !important;
+    aspect-ratio: 16 / 9 !important;
+  }
+  #seccion-3 #tv-ch-video-box iframe {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+  #seccion-3 .tv-ch-pane-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  #seccion-3 .tv-ch-pane-btn {
+    flex: 1 1 auto !important;
+    padding: 8px 10px !important;
+    font-size: 11.5px !important;
+    text-align: center !important;
+  }
+
+  /* ===== 6. NOTICIAS (#seccion-4) ===== */
+  #seccion-4 {
+    padding-bottom: 82px !important;
+  }
+  #seccion-4 .marco-noticias-wrap {
+    padding: 8px !important;
+  }
+  #seccion-4 .contenedor-botones-noticias {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    margin-bottom: 8px !important;
+  }
+  #seccion-4 .btn-periodico {
+    flex: 1 1 calc(50% - 6px) !important;
+    padding: 9px 6px !important;
+    font-size: 12px !important;
+    text-align: center !important;
+  }
+  #seccion-4 iframe {
+    width: 100% !important;
+    min-height: 62dvh !important;
+  }
+
+  /* ===== 7. FAVORITOS, NOTIFICACIONES Y PERFILES ===== */
+  #favoritos-notificaciones {
+    padding: 10px 10px 84px !important;
+  }
+  #favoritos-notificaciones .notif-head-wrap {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    padding: 0 2px !important;
+  }
+  #favoritos-notificaciones h2 {
+    font-size: 17px !important;
+  }
+  #favoritos-notificaciones .head-notif-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  #favoritos-notificaciones .btn-tv-head {
+    font-size: 11px !important;
+    padding: 6px 10px !important;
+  }
+  #perfiles {
+    padding: 18px 12px 84px !important;
+  }
+  #perfiles h1 {
+    font-size: 20px !important;
+    margin-bottom: 14px !important;
+  }
+
+  /* ===== 8. LOGIN (#kikeflix-gate) Y SELECTOR DE PERFILES ===== */
+  #kikeflix-gate,
+  #selector-perfiles {
+    padding: max(38px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom)) !important;
+    justify-content: flex-start !important;
+    overflow-y: auto !important;
+  }
+  #kikeflix-gate img {
+    width: 78px !important;
+    margin-bottom: 12px !important;
+  }
+  #kikeflix-gate h2 {
+    font-size: 24px !important;
+    letter-spacing: 3px !important;
+    margin: 0 0 12px !important;
+  }
+  #kikeflix-gate .form-box {
+    width: 100% !important;
+    max-width: 320px !important;
+  }
+  #selector-perfiles h2 {
+    font-size: 20px !important;
+    margin-bottom: 16px !important;
+  }
+  #selector-perfiles .perfiles-grid {
+    gap: 14px !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+  }
+  #selector-perfiles .perfil-burbuja {
+    width: 100px !important;
+  }
+  #selector-perfiles .perfil-avatar {
+    width: 82px !important;
+    height: 82px !important;
+  }
+
+  /* ===== 9. MODAL DE PELÍCULA / SERIE / SAGAS ===== */
+  .modal {
+    padding: max(34px, env(safe-area-inset-top)) 8px max(16px, env(safe-area-inset-bottom)) !important;
+    align-items: flex-start !important;
+  }
+  .modal .box {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: calc(100dvh - max(52px, env(safe-area-inset-top)) - 18px) !important;
+    overflow-y: auto !important;
+    border-radius: 14px !important;
+    padding: 12px !important;
+  }
+  .detail {
+    grid-template-columns: 88px 1fr !important;
+    gap: 10px !important;
+    padding: 4px 0 !important;
+  }
+  .detail h2 {
+    font-size: 17px !important;
+    line-height: 1.18 !important;
+  }
+  .detail p {
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+  }
+  .saga-cards-grid {
+    grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .serie-caps-grid {
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .serie-cap-btn {
+    padding: 10px 6px !important;
+    font-size: 12px !important;
+  }
+  .modal-section-title h3 {
+    font-size: 15px !important;
+  }
+
+  /* ===== 10. CHAT FLOTANTE Y VENTANA ===== */
   #burbuja-chat {
     width: 50px !important;
     height: 50px !important;
@@ -12595,6 +12895,70 @@ setInterval(function() {
   #burbuja-chat svg {
     width: 50px !important;
     height: 50px !important;
+  }
+  #chat-kikeflix {
+    width: calc(100vw - 14px) !important;
+    max-width: 100vw !important;
+    right: 7px !important;
+    left: 7px !important;
+    bottom: calc(68px + env(safe-area-inset-bottom)) !important;
+    height: min(460px, calc(100dvh - max(120px, env(safe-area-inset-top) + 96px))) !important;
+    border-radius: 14px !important;
+  }
+  #area-mensajes {
+    padding: 10px !important;
+  }
+  .barra-input {
+    padding: 6px 8px !important;
+    gap: 5px !important;
+  }
+  .input-moderno {
+    padding: 8px 10px !important;
+    font-size: 15px !important;
+  }
+  .btn-enviar-circular {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  /* ===== 11. MODALES SECUNDARIOS (VIP, contacto, promo, reporte, legal) ===== */
+  #modalVIP,
+  #modal-contacto-kf,
+  .kf-and-overlay {
+    padding: max(36px, env(safe-area-inset-top)) 12px max(18px, env(safe-area-inset-bottom)) !important;
+    align-items: center !important;
+  }
+  .kf-and-card,
+  .kf-and-card.gold {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: calc(100dvh - max(60px, env(safe-area-inset-top)) - 24px) !important;
+    padding: 14px !important;
+  }
+  .kf-and-card.gold {
+    padding: 0 !important;
+  }
+  .kf-and-card-head {
+    padding: 10px 12px !important;
+  }
+  .kf-and-card-head h3 {
+    font-size: 14px !important;
+  }
+
+  /* ===== 12. BARRAS EN PANTALLA COMPLETA ===== */
+  body.tv-vip-fs-on #seccion-vip .tv-vip-fs-bar,
+  body.tv-18-fs-on #seccion-1 .tv-18-fs-bar,
+  body.tv-music-fs-on #seccion-2 .tv-music-fs-bar,
+  #seccion-3.tv-ch-fs-on .tv-ch-fs-bar {
+    padding: 10px 10px max(14px, env(safe-area-inset-bottom)) !important;
+    gap: 6px !important;
+  }
+  body.tv-vip-fs-on #seccion-vip .tv-vip-fs-btn,
+  body.tv-18-fs-on #seccion-1 .tv-18-fs-btn,
+  body.tv-music-fs-on #seccion-2 .tv-music-fs-btn,
+  #seccion-3.tv-ch-fs-on .tv-ch-fs-btn {
+    padding: 7px 10px !important;
+    font-size: 11.5px !important;
   }
 }
 </style>
