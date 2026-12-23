@@ -12373,58 +12373,65 @@ setInterval(function() {
     overflow-x: hidden;
   }
 
-  /* 1. Barra superior en UNA sola fila */
+  /* 1. Barra superior en 2 filas: arriba Logo+KikeFlix y Perfil | abajo 6 botones grandes */
   header.top {
-    padding: 6px 8px !important;
-    gap: 6px !important;
-    flex-wrap: nowrap !important;
+    display: grid !important;
+    grid-template-columns: repeat(6, 1fr) !important;
+    grid-template-rows: auto auto !important;
     align-items: center !important;
+    gap: 8px 6px !important;
+    padding: 8px 10px !important;
   }
   header.top .brand {
-    font-size: 14px !important;
+    grid-row: 1 !important;
+    grid-column: 1 / 6 !important;
+    justify-self: start !important;
+    font-size: 19px !important;
     gap: 0 !important;
-    flex-shrink: 0 !important;
+    margin: 0 !important;
   }
   header.top .brand img {
-    width: 26px !important;
-    height: 26px !important;
-    margin-right: 4px !important;
+    width: 34px !important;
+    height: 34px !important;
+    margin-right: 7px !important;
   }
   header.top .quick-links {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    gap: 3px !important;
-    margin-left: auto !important;
-    max-width: none !important;
-    min-width: 0 !important;
-    overflow-x: auto !important;
-    scrollbar-width: none;
+    display: contents !important;
   }
-  header.top .quick-links::-webkit-scrollbar {
-    display: none;
-  }
-  header.top .quick-links button {
-    width: 31px !important;
-    height: 28px !important;
-    flex: 0 0 31px !important;
+  header.top .quick-links > button.profile-button,
+  header.top .quick-links > button#btn-perfil {
+    grid-row: 1 !important;
+    grid-column: 6 / 7 !important;
+    justify-self: end !important;
+    width: 38px !important;
+    height: 38px !important;
     padding: 0 !important;
-  }
-  header.top .quick-links .profile-button {
-    width: 28px !important;
-    height: 28px !important;
-    flex: 0 0 28px !important;
+    margin: 0 !important;
   }
   header.top .quick-links .profile-button .profile-avatar {
-    width: 28px !important;
-    height: 28px !important;
-    font-size: 14px !important;
+    width: 38px !important;
+    height: 38px !important;
+    font-size: 18px !important;
+  }
+  header.top .quick-links > button:not(.profile-button) {
+    grid-row: 2 !important;
+    justify-self: center !important;
+    width: 100% !important;
+    max-width: 54px !important;
+    height: 42px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  header.top .quick-links > button:not(.profile-button) img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
   }
   header.top .quick-links button#btn-vip .tv-vip-lock,
   header.top .quick-links button#link-adultos .tv-vip-lock {
-    width: 13px !important;
-    height: 13px !important;
-    font-size: 8px !important;
+    width: 16px !important;
+    height: 16px !important;
+    font-size: 10px !important;
     right: -1px !important;
     bottom: -1px !important;
   }
