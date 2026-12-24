@@ -13155,4 +13155,57 @@ body:has(#seccion-3.tv-ch-fs-on) #chat-kikeflix {
   }, true);
 })();
 </script>
+  <script id="kf-audio-service-bridge">
+(function(){
+  if (window._kfAudioBridgePatched) return;
+  window._kfAudioBridgePatched = true;
+
+  var origGetById = document.getElementById.bind(document);
+
+  function getRealAudio() {
+    return origGetById('tv-music-audio');
+  }
+
+  var audioProxy = {
+    get src() { return '__kf_cur__'; },
+    play: function() {
+      var a = getRealAudio();
+      if (a && typeof a.play === 'function') {
+        try {
+          var p = a.play();
+          if (p && typeof p.catch === 'function') p.catch(function(){});
+        } catch (e) {}
+      }
+    },
+    pause: function() {
+      var a = getRealAudio();
+      if (a && typeof a.pause === 'function') {
+        try { a.pause(); } catch (e) {}
+      }
+    }
+  };
+
+  document.getElementById = function(id) {
+    if (id === 'audio-principal') return audioProxy;
+    return origGetById(id);
+  };
+
+  window.todasLasCanciones = [
+    { name: '__kf_prev__' },
+    { name: '__kf_cur__' },
+    { name: '__kf_next__' }
+  ];
+
+  window.reproducirConSeguridad = function(item) {
+    if (!item) return;
+    if (item.name === '__kf_next__') {
+      var bn = origGetById('tv-music-btn-next');
+      if (bn) bn.click();
+    } else if (item.name === '__kf_prev__') {
+      var bp = origGetById('tv-music-btn-prev');
+      if (bp) bp.click();
+    }
+  };
+})();
+</script>
 </body></html>
