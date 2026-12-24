@@ -14063,689 +14063,655 @@ body.kf-ce-open {
   .kf-head-plus-btn .kf-hp-icon { width: 18px; height: 18px; font-size: 14px; }
 }
 </style>
+<style id="kf-cat-explorer-style">
+/* === KIKEFLIX: BOTON + Y EXPLORADOR DE CATEGORIA (ANDROID + iOS) === */
+#catalogo .section .head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+}
+#catalogo .kf-head-left {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+#catalogo .kf-head-left h2 {
+  margin: 0;
+}
+#catalogo .kf-head-plus-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 5px 12px 5px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 229, 255, 0.55);
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.14), rgba(188, 19, 254, 0.18)), rgba(4, 14, 30, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #e9f9ff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.22), inset 0 0 10px rgba(188, 19, 254, 0.18);
+  transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+#catalogo .kf-head-plus-btn:active {
+  transform: scale(0.94);
+}
+#catalogo .kf-head-plus-btn:hover {
+  border-color: #00e5ff;
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.48), 0 0 14px rgba(188, 19, 254, 0.35);
+}
+#catalogo .kf-head-plus-ico {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #00e5ff, #bc13fe);
+  color: #020a18;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.7);
+}
+/* Limite de 20 tarjetas en la fila horizontal (el buscador del Home sigue buscando en TODAS) */
+#catalogo:not(.kf-searching) .rail .card.kf-rail-extra-hidden {
+  display: none !important;
+}
+#catalogo.kf-searching .kf-more-card {
+  display: none !important;
+}
+/* Tarjeta final "+" futurista */
+.kf-more-card {
+  flex: 0 0 clamp(130px, 14vw, 185px);
+  cursor: pointer;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  text-align: center;
+  color: #fff;
+  font-family: inherit;
+  transition: transform 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.kf-more-card:hover { transform: translateY(-4px); }
+.kf-more-card:active { transform: scale(0.96); }
+.kf-more-poster {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 28% 22%, rgba(0, 229, 255, 0.22), transparent 55%),
+    radial-gradient(circle at 76% 80%, rgba(188, 19, 254, 0.26), transparent 58%),
+    linear-gradient(155deg, rgba(8, 28, 56, 0.94), rgba(4, 10, 24, 0.98));
+  border: 1.5px solid rgba(0, 229, 255, 0.5);
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.16), inset 0 0 24px rgba(188, 19, 254, 0.18);
+}
+.kf-more-poster::before,
+.kf-more-poster::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: #00e5ff;
+  border-style: solid;
+  opacity: 0.85;
+  pointer-events: none;
+}
+.kf-more-poster::before {
+  top: 7px;
+  left: 7px;
+  border-width: 2px 0 0 2px;
+  border-radius: 4px 0 0 0;
+}
+.kf-more-poster::after {
+  bottom: 7px;
+  right: 7px;
+  border-width: 0 2px 2px 0;
+  border-radius: 0 0 4px 0;
+  border-color: #bc13fe;
+}
+.kf-more-orb {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(188, 19, 254, 0.28));
+  border: 2px solid #00e5ff;
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.45), inset 0 0 12px rgba(188, 19, 254, 0.45);
+  animation: kfMorePulse 2.6s ease-in-out infinite;
+}
+.kf-more-orb svg {
+  width: 28px;
+  height: 28px;
+  stroke: #ffffff;
+  filter: drop-shadow(0 0 6px #00e5ff);
+}
+@keyframes kfMorePulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 16px rgba(0, 229, 255, 0.38), inset 0 0 10px rgba(188, 19, 254, 0.35); }
+  50% { transform: scale(1.07); box-shadow: 0 0 28px rgba(0, 229, 255, 0.72), inset 0 0 16px rgba(188, 19, 254, 0.65); }
+}
+.kf-more-badge {
+  font-size: 11px;
+  font-weight: 800;
+  color: #02101e;
+  background: linear-gradient(90deg, #00e5ff, #a78bfa);
+  padding: 3px 9px;
+  border-radius: 999px;
+  letter-spacing: 0.3px;
+}
+.kf-more-sub {
+  font-size: 11px;
+  color: #b9d7ef;
+  line-height: 1.25;
+}
+.kf-more-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #00e5ff;
+  margin: 9px 2px 4px;
+}
+/* Vista completa vertical (z-index 18: arriba del header 15, DEBAJO del #modal 20) */
+body.kf-cat-open {
+  overflow: hidden !important;
+}
+body.kf-cat-open #burbuja-chat,
+body.kf-cat-open #chat-kikeflix,
+body.kf-cat-open #kf-promo-btn,
+body.kf-cat-open #kf-promo-menu {
+  display: none !important;
+  pointer-events: none !important;
+}
+#kf-cat-explorer {
+  position: fixed;
+  inset: 0;
+  z-index: 18;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(0, 229, 255, 0.14), transparent 42%),
+    radial-gradient(circle at 90% 10%, rgba(188, 19, 254, 0.16), transparent 44%),
+    #000814;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(18px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+#kf-cat-explorer.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.kf-ce-header {
+  flex: 0 0 auto;
+  padding: max(32px, calc(env(safe-area-inset-top) + 10px)) max(14px, env(safe-area-inset-right)) 12px max(14px, env(safe-area-inset-left));
+  background: rgba(2, 12, 28, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(0, 229, 255, 0.26);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.kf-ce-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.kf-ce-back {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  border: 1px solid rgba(0, 229, 255, 0.45);
+  background: rgba(0, 29, 61, 0.72);
+  color: #00e5ff;
+  font-size: 20px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.kf-ce-back:active { transform: scale(0.92); }
+.kf-ce-title-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#kf-ce-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#kf-ce-count {
+  flex-shrink: 0;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #00101c;
+  background: linear-gradient(90deg, #00e5ff, #60a5fa);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+#kf-ce-sort {
+  flex-shrink: 0;
+  border: 1px solid rgba(188, 19, 254, 0.55);
+  background: rgba(188, 19, 254, 0.16);
+  color: #f3d9ff;
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.kf-ce-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+#kf-ce-search {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 999px;
+  border: 1.5px solid rgba(0, 229, 255, 0.35);
+  background: rgba(0, 8, 20, 0.9);
+  color: #fff;
+  padding: 9px 36px 9px 36px;
+  font-size: 15px;
+  outline: none;
+}
+#kf-ce-search:focus {
+  border-color: #00e5ff;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.35);
+}
+.kf-ce-search-ico {
+  position: absolute;
+  left: 13px;
+  color: #00e5ff;
+  font-size: 17px;
+  pointer-events: none;
+}
+#kf-ce-clear {
+  position: absolute;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.kf-ce-body {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px max(14px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+}
+#kf-ce-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 14px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+#kf-ce-grid .card {
+  flex: none !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  display: block !important;
+}
+#kf-ce-empty {
+  display: none;
+  text-align: center;
+  color: #9bb5ce;
+  padding: 48px 16px;
+  font-size: 14px;
+}
+@media (max-width: 480px) {
+  .kf-more-card { flex-basis: 108px !important; }
+  .kf-more-orb { width: 44px; height: 44px; }
+  .kf-more-orb svg { width: 22px; height: 22px; }
+  .kf-more-badge { font-size: 9.5px; padding: 2px 7px; }
+  .kf-more-sub { font-size: 9.5px; }
+  .kf-more-label { font-size: 11.5px; }
+  #catalogo .kf-head-plus-btn { padding: 4px 10px 4px 4px; font-size: 11px; gap: 5px; }
+  #catalogo .kf-head-plus-ico { width: 20px; height: 20px; font-size: 14px; }
+  #kf-ce-title { font-size: 17px; }
+  #kf-ce-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  #kf-ce-grid .ctitle { font-size: 11.5px !important; margin: 6px 1px 2px !important; }
+}
+</style>
+
 <script id="kf-cat-explorer-script">
 (function(){
-  if (window.__kfCatExplorerTVInit) return;
-  window.__kfCatExplorerTVInit = true;
+  if (window._kfCatExplorerReady) return;
+  window._kfCatExplorerReady = true;
 
   var RAIL_LIMIT = 20;
-  var SECTIONS = [
-    { id: "estrenos", label: "Estrenos" },
-    { id: "peliculas", label: "Películas" },
-    { id: "series", label: "Series" },
-    { id: "infantil", label: "Infantil" },
-    { id: "sagas", label: "Sagas" }
-  ];
-  var SORT_MODES = [
-    { value: "default", label: "Orden: Original ▾" },
-    { value: "az", label: "Orden: A - Z ▾" },
-    { value: "za", label: "Orden: Z - A ▾" }
+  var SECCIONES = [
+    { id: "estrenos",  titulo: "Estrenos"  },
+    { id: "peliculas", titulo: "Películas" },
+    { id: "series",    titulo: "Series"    },
+    { id: "infantil",  titulo: "Infantil"  },
+    { id: "sagas",     titulo: "Sagas"     }
   ];
 
-  var applying = false;
-  var activeItems = [];
-  var sortIndex = 0;
-  var returnFocusEl = null;
-  var pushedHistory = false;
-  var refreshTimer = null;
+  var overlay = document.createElement("div");
+  overlay.id = "kf-cat-explorer";
+  overlay.setAttribute("aria-hidden", "true");
+  overlay.innerHTML =
+    "<div class=\"kf-ce-header\">" +
+      "<div class=\"kf-ce-top\">" +
+        "<button type=\"button\" class=\"kf-ce-back\" id=\"kf-ce-back\" aria-label=\"Volver\">←</button>" +
+        "<div class=\"kf-ce-title-wrap\">" +
+          "<h2 id=\"kf-ce-title\">Catálogo</h2>" +
+          "<span id=\"kf-ce-count\">0</span>" +
+        "</div>" +
+        "<button type=\"button\" id=\"kf-ce-sort\">⇅ Recientes</button>" +
+      "</div>" +
+      "<div class=\"kf-ce-search-wrap\">" +
+        "<span class=\"kf-ce-search-ico\">⌕</span>" +
+        "<input type=\"search\" id=\"kf-ce-search\" placeholder=\"Buscar en esta categoría...\" autocomplete=\"off\">" +
+        "<button type=\"button\" id=\"kf-ce-clear\" aria-label=\"Limpiar\">✕</button>" +
+      "</div>" +
+    "</div>" +
+    "<div class=\"kf-ce-body\" id=\"kf-ce-body\">" +
+      "<div id=\"kf-ce-grid\"></div>" +
+      "<div id=\"kf-ce-empty\">No se encontraron títulos con esa búsqueda.</div>" +
+    "</div>";
+  document.body.appendChild(overlay);
 
-  var overlay = document.getElementById("kf-cat-explorer");
-  if (!overlay) {
-    overlay = document.createElement("div");
-    overlay.id = "kf-cat-explorer";
-    overlay.setAttribute("role", "dialog");
-    overlay.setAttribute("aria-modal", "true");
-    overlay.setAttribute("aria-hidden", "true");
-    overlay.innerHTML =
-      '<div class="kf-ce-header">' +
-        '<div class="kf-ce-top">' +
-          '<button type="button" id="kf-ce-back" class="kf-ce-back" aria-label="Volver">← Volver</button>' +
-          '<div class="kf-ce-title-wrap">' +
-            '<h2 id="kf-ce-title" class="kf-ce-title">Categoría</h2>' +
-            '<span id="kf-ce-count" class="kf-ce-count">0</span>' +
-          '</div>' +
-          '<button type="button" id="kf-ce-sort" class="kf-ce-sort" aria-label="Cambiar orden">Orden: Original ▾</button>' +
-        '</div>' +
-        '<div class="kf-ce-search-wrap">' +
-          '<svg class="kf-ce-search-icon" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
-            '<circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>' +
-          '</svg>' +
-          '<input id="kf-ce-search" type="search" placeholder="OK para escribir y filtrar en esta categoría..." autocomplete="off" readonly>' +
-          '<button type="button" id="kf-ce-clear" aria-label="Limpiar búsqueda">✕</button>' +
-        '</div>' +
-      '</div>' +
-      '<div id="kf-ce-grid" class="kf-ce-grid"></div>' +
-      '<div id="kf-ce-empty" class="kf-ce-empty">No se encontraron títulos que coincidan.</div>';
-    document.body.appendChild(overlay);
-  }
-
-  var btnBack = document.getElementById("kf-ce-back");
+  var elBack = document.getElementById("kf-ce-back");
   var elTitle = document.getElementById("kf-ce-title");
   var elCount = document.getElementById("kf-ce-count");
-  var btnSort = document.getElementById("kf-ce-sort");
-  var inpSearch = document.getElementById("kf-ce-search");
-  var btnClear = document.getElementById("kf-ce-clear");
+  var elSort = document.getElementById("kf-ce-sort");
+  var elSearch = document.getElementById("kf-ce-search");
+  var elClear = document.getElementById("kf-ce-clear");
   var elGrid = document.getElementById("kf-ce-grid");
   var elEmpty = document.getElementById("kf-ce-empty");
+  var elBody = document.getElementById("kf-ce-body");
 
-  function isOkKey(e) {
-    var k = e.key, kc = e.keyCode;
-    return k === "Enter" || k === " " || kc === 13 || kc === 23 || kc === 66;
+  var activeSecId = "";
+  var sortMode = "recientes";
+  var baseClones = [];
+  var pushedHistory = false;
+
+  function normTxt(s) {
+    return String(s || "").toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   }
 
-  function isBackKey(e) {
-    var k = e.key, kc = e.keyCode;
-    return k === "Escape" || k === "Backspace" || kc === 27 || (kc === 4 && k !== "4") || kc === 461 || kc === 10009 || kc === 10182;
-  }
-
-  function getDirection(e) {
-    var k = e.key, kc = e.keyCode;
-    if (k === "ArrowLeft" || kc === 21 || kc === 37) return "left";
-    if (k === "ArrowRight" || kc === 22 || kc === 39) return "right";
-    if (k === "ArrowUp" || kc === 19 || kc === 38) return "up";
-    if (k === "ArrowDown" || kc === 20 || kc === 40) return "down";
-    return null;
-  }
-
-  function isOtherOverlayActive() {
-    var modal = document.getElementById("modal");
-    if (modal && modal.classList.contains("open")) return true;
-    var ps = document.getElementById("player-screen");
-    if (ps && !ps.hidden) return true;
-    var kfm = document.getElementById("kf-modal-overlay");
-    if (kfm && kfm.classList.contains("activo")) return true;
-    var ids = ["kikeflix-gate", "selector-perfiles", "menu-desplegable"];
-    for (var i = 0; i < ids.length; i++) {
-      var el = document.getElementById(ids[i]);
-      if (el && getComputedStyle(el).display !== "none") return true;
+  function renderGrid() {
+    if (!overlay.classList.contains("open")) return;
+    var q = normTxt((elSearch.value || "").trim());
+    var items = baseClones.slice();
+    if (sortMode === "az") {
+      items.sort(function(a, b) {
+        return (a.dataset.key || "").localeCompare(b.dataset.key || "", "es", { sensitivity: "base" });
+      });
     }
-    return false;
-  }
-
-  function unlockSearch(openKb) {
-    if (!inpSearch) return;
-    inpSearch.readOnly = false;
-    if (openKb) {
-      inpSearch.__kfUnlocking = true;
-      inpSearch.blur();
-      setTimeout(function(){
-        inpSearch.__kfUnlocking = false;
-        inpSearch.focus();
-        try { inpSearch.click(); } catch (err) {}
-      }, 30);
-    }
-  }
-
-  function lockSearch() {
-    if (!inpSearch) return;
-    inpSearch.readOnly = true;
-  }
-
-  if (inpSearch) {
-    inpSearch.addEventListener("pointerdown", function(){ unlockSearch(false); });
-    inpSearch.addEventListener("touchstart", function(){ unlockSearch(false); }, { passive: true });
-    inpSearch.addEventListener("blur", function(){
-      if (inpSearch.__kfUnlocking) return;
-      lockSearch();
-    });
-    inpSearch.addEventListener("input", function(){
-      renderGrid(false);
-    });
-  }
-
-  function ensureHeaderButton(sec, secInfo, total) {
-    var head = sec.querySelector(".head");
-    if (!head) return;
-
-    var btn = head.querySelector(".kf-head-plus-btn");
-    if (total > 0) {
-      if (!btn) {
-        btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "kf-head-plus-btn";
-        btn.setAttribute("data-kf-cat", secInfo.id);
-        btn.setAttribute("aria-label", "Ver todo " + secInfo.label);
-        btn.innerHTML = '<span class="kf-hp-icon">+</span><span>Ver todo</span>';
-        btn.addEventListener("click", function(ev){
-          ev.preventDefault();
-          ev.stopPropagation();
-          abrirExplorador(secInfo.id, btn);
-        });
-        head.appendChild(btn);
-      }
-    } else if (btn) {
-      btn.remove();
-    }
-  }
-
-  function getMoreBadgeText(total) {
-    return total > RAIL_LIMIT ? ("+" + (total - RAIL_LIMIT) + " más") : "Explorar";
-  }
-
-  function createMoreCard(secInfo, total) {
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "kf-more-card";
-    btn.setAttribute("data-kf-cat", secInfo.id);
-    btn.setAttribute("aria-label", "Ver los " + total + " títulos de " + secInfo.label);
-    btn.innerHTML =
-      '<div class="kf-more-frame">' +
-        '<div class="kf-more-orb">' +
-          '<svg viewBox="0 0 24 24" fill="none">' +
-            '<line x1="12" y1="5" x2="12" y2="19"></line>' +
-            '<line x1="5" y1="12" x2="19" y2="12"></line>' +
-          '</svg>' +
-        '</div>' +
-        '<div class="kf-more-meta">' +
-          '<span class="kf-more-count">' + getMoreBadgeText(total) + '</span>' +
-          '<span class="kf-more-sub">' + total + ' títulos</span>' +
-        '</div>' +
-      '</div>' +
-      '<div class="kf-more-label">Ver todo</div>';
-    btn.addEventListener("click", function(ev){
-      ev.preventDefault();
-      ev.stopPropagation();
-      abrirExplorador(secInfo.id, btn);
-    });
-    return btn;
-  }
-
-  function aplicarLimites() {
-    if (applying) return;
-    applying = true;
-    try {
-      for (var i = 0; i < SECTIONS.length; i++) {
-        var info = SECTIONS[i];
-        var sec = document.getElementById(info.id);
-        if (!sec) continue;
-        var rail = sec.querySelector(".rail");
-        if (!rail) continue;
-
-        var cards = Array.prototype.slice.call(rail.querySelectorAll(".card"));
-        var total = cards.length;
-        var oldMore = rail.querySelector(".kf-more-card");
-
-        for (var j = 0; j < total; j++) {
-          if (j >= RAIL_LIMIT) {
-            cards[j].classList.add("kf-rail-extra-hidden");
-          } else {
-            cards[j].classList.remove("kf-rail-extra-hidden");
-          }
-        }
-
-        ensureHeaderButton(sec, info, total);
-
-        if (total > 0) {
-          if (!oldMore) {
-            rail.appendChild(createMoreCard(info, total));
-          } else {
-            var countEl = oldMore.querySelector(".kf-more-count");
-            var subEl = oldMore.querySelector(".kf-more-sub");
-            if (countEl) countEl.textContent = getMoreBadgeText(total);
-            if (subEl) subEl.textContent = total + " títulos";
-            if (rail.lastElementChild !== oldMore) rail.appendChild(oldMore);
-          }
-        } else if (oldMore) {
-          oldMore.remove();
-        }
-      }
-    } finally {
-      applying = false;
-    }
-  }
-
-  function scheduleAplicar() {
-    clearTimeout(refreshTimer);
-    refreshTimer = setTimeout(aplicarLimites, 80);
-  }
-
-  function syncHomeSearchClass() {
-    var cat = document.getElementById("catalogo");
-    var b = document.getElementById("buscar");
-    if (!cat || !b) return;
-    cat.classList.toggle("kf-searching", !!b.value.trim());
-  }
-
-  var homeBuscar = document.getElementById("buscar");
-  if (homeBuscar) {
-    homeBuscar.addEventListener("input", syncHomeSearchClass);
-  }
-
-  function collectItems(secId) {
-    var sec = document.getElementById(secId);
-    if (!sec) return [];
-    var cards = sec.querySelectorAll(".rail .card");
-    var list = [];
-    for (var i = 0; i < cards.length; i++) {
-      var c = cards[i];
-      var clone = c.cloneNode(true);
-      clone.classList.remove("kf-rail-extra-hidden");
-      clone.style.display = "";
-      if (!clone.hasAttribute("tabindex")) clone.setAttribute("tabindex", "0");
-      var key = (c.getAttribute("data-key") || c.getAttribute("data-title") || "").trim();
-      var lower = (c.getAttribute("data-title") || key).toLowerCase();
-      list.push({ node: clone, title: key, lower: lower, idx: i });
-    }
-    return list;
-  }
-
-  function focusCard(cardEl) {
-    if (!cardEl) return;
-    try {
-      cardEl.focus({ preventScroll: true });
-    } catch (e) {
-      cardEl.focus();
-    }
-    try {
-      cardEl.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
-    } catch (e) {
-      cardEl.scrollIntoView(false);
-    }
-  }
-
-  function focusEl(el) {
-    if (!el) return;
-    try { el.focus(); } catch (e) {}
-  }
-
-  function getGridCards() {
-    return Array.prototype.slice.call(elGrid.querySelectorAll(".card"));
-  }
-
-  function getGridCols(cards) {
-    if (!cards.length) return 1;
-    var firstTop = cards[0].getBoundingClientRect().top;
-    var cols = 0;
-    for (var i = 0; i < cards.length; i++) {
-      if (Math.abs(cards[i].getBoundingClientRect().top - firstTop) < 14) {
-        cols++;
-      } else {
-        break;
-      }
-    }
-    return Math.max(1, cols);
-  }
-
-  function renderGrid(focusFirst) {
-    var q = (inpSearch ? inpSearch.value : "").trim().toLowerCase();
-    if (btnClear) btnClear.classList.toggle("show", q.length > 0);
-
-    var filtered = activeItems.filter(function(item){
-      return !q || item.lower.indexOf(q) !== -1 || item.title.toLowerCase().indexOf(q) !== -1;
-    });
-
-    var mode = SORT_MODES[sortIndex].value;
-    if (mode === "az") {
-      filtered.sort(function(a, b){ return a.title.localeCompare(b.title, "es"); });
-    } else if (mode === "za") {
-      filtered.sort(function(a, b){ return b.title.localeCompare(a.title, "es"); });
-    } else {
-      filtered.sort(function(a, b){ return a.idx - b.idx; });
-    }
+    var filtrados = q ? items.filter(function(c) {
+      return normTxt(c.dataset.key || c.dataset.title || "").indexOf(q) !== -1;
+    }) : items;
 
     elGrid.innerHTML = "";
     var frag = document.createDocumentFragment();
-    for (var i = 0; i < filtered.length; i++) {
-      frag.appendChild(filtered[i].node);
-    }
+    filtrados.forEach(function(c) {
+      var node = c.cloneNode(true);
+      node.classList.remove("kf-rail-extra-hidden");
+      node.style.display = "";
+      frag.appendChild(node);
+    });
     elGrid.appendChild(frag);
-
-    if (elCount) {
-      elCount.textContent = q
-        ? (filtered.length + " de " + activeItems.length)
-        : (activeItems.length + " títulos");
-    }
-    if (elEmpty) {
-      elEmpty.classList.toggle("show", filtered.length === 0);
-    }
-
-    if (focusFirst) {
-      setTimeout(function(){
-        var cards = getGridCards();
-        if (cards.length) focusCard(cards[0]);
-        else focusEl(btnBack);
-      }, 40);
-    }
+    elCount.textContent = String(filtrados.length);
+    elEmpty.style.display = filtrados.length ? "none" : "block";
+    elClear.style.display = q ? "inline-flex" : "none";
   }
 
-  function abrirExplorador(secId, triggerEl) {
-    var info = null;
-    for (var i = 0; i < SECTIONS.length; i++) {
-      if (SECTIONS[i].id === secId) { info = SECTIONS[i]; break; }
-    }
-    if (!info) return;
+  function abrirExplorador(secId, titulo) {
+    var sec = document.getElementById(secId);
+    if (!sec) return;
+    var cards = Array.prototype.slice.call(sec.querySelectorAll(".rail .card"));
+    if (!cards.length) return;
 
-    returnFocusEl = triggerEl || document.activeElement;
-    activeItems = collectItems(secId);
-    sortIndex = 0;
+    activeSecId = secId;
+    sortMode = "recientes";
+    elSort.textContent = "⇅ Recientes";
+    elSearch.value = "";
+    elClear.style.display = "none";
+    elTitle.textContent = titulo;
+    baseClones = cards.map(function(c) {
+      var cl = c.cloneNode(true);
+      cl.classList.remove("kf-rail-extra-hidden");
+      cl.style.display = "";
+      return cl;
+    });
 
-    if (elTitle) elTitle.textContent = info.label;
-    if (btnSort) btnSort.textContent = SORT_MODES[0].label;
-    if (inpSearch) {
-      inpSearch.value = "";
-      lockSearch();
-    }
-
-    var wasOpen = overlay.classList.contains("open");
     overlay.classList.add("open");
     overlay.setAttribute("aria-hidden", "false");
-    document.body.classList.add("kf-ce-open");
-    overlay.scrollTop = 0;
+    document.body.classList.add("kf-cat-open");
+    if (elBody) elBody.scrollTop = 0;
+    renderGrid();
 
-    renderGrid(true);
-
-    if (!wasOpen) {
-      try {
-        history.pushState({ kfCatExplorer: secId }, "", "#explorar");
-        pushedHistory = true;
-      } catch (e) {
-        pushedHistory = false;
-      }
-    }
+    try {
+      history.pushState({ kfCatExplorer: secId }, "");
+      pushedHistory = true;
+    } catch (e) { pushedHistory = false; }
   }
 
-  function cerrarExplorador(fromPopState) {
+  function cerrarExplorador(desdePop) {
     if (!overlay.classList.contains("open")) return;
-    lockSearch();
     overlay.classList.remove("open");
     overlay.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("kf-ce-open");
-
-    if (!fromPopState && pushedHistory) {
+    document.body.classList.remove("kf-cat-open");
+    activeSecId = "";
+    if (pushedHistory && !desdePop) {
       pushedHistory = false;
-      if (window.location.hash === "#explorar") {
-        try { history.back(); } catch (e) {}
-      }
-    } else if (fromPopState) {
+      try { history.back(); } catch (e) {}
+    } else {
       pushedHistory = false;
     }
-
-    var target = returnFocusEl;
-    returnFocusEl = null;
-    if (target && target.isConnected) {
-      setTimeout(function(){
-        try {
-          target.focus({ preventScroll: true });
-          target.scrollIntoView({ block: "nearest", inline: "nearest" });
-        } catch (e) {
-          try { target.focus(); } catch (err) {}
-        }
-      }, 40);
-    }
   }
+  window.kfCerrarExploradorCategoria = cerrarExplorador;
 
-  if (btnBack) {
-    btnBack.addEventListener("click", function(ev){
-      ev.preventDefault();
-      cerrarExplorador(false);
-    });
-  }
-
-  if (btnSort) {
-    btnSort.addEventListener("click", function(ev){
-      ev.preventDefault();
-      sortIndex = (sortIndex + 1) % SORT_MODES.length;
-      btnSort.textContent = SORT_MODES[sortIndex].label;
-      renderGrid(false);
-    });
-  }
-
-  if (btnClear) {
-    btnClear.addEventListener("click", function(ev){
-      ev.preventDefault();
-      if (inpSearch) inpSearch.value = "";
-      renderGrid(false);
-      focusEl(inpSearch);
-    });
-  }
-
-  window.addEventListener("popstate", function(){
+  elBack.addEventListener("click", function() { cerrarExplorador(false); });
+  elSort.addEventListener("click", function() {
+    sortMode = (sortMode === "recientes") ? "az" : "recientes";
+    elSort.textContent = sortMode === "az" ? "⇅ A–Z" : "⇅ Recientes";
+    if (elBody) elBody.scrollTop = 0;
+    renderGrid();
+  });
+  elSearch.addEventListener("input", renderGrid);
+  elClear.addEventListener("click", function() {
+    elSearch.value = "";
+    renderGrid();
+    elSearch.focus();
+  });
+  window.addEventListener("popstate", function() {
     if (overlay.classList.contains("open")) {
       cerrarExplorador(true);
     }
   });
+  document.addEventListener("keydown", function(e) {
+    if (e.key !== "Escape" || !overlay.classList.contains("open")) return;
+    var modal = document.getElementById("modal");
+    var player = document.getElementById("player-screen");
+    if ((modal && modal.classList.contains("open")) || (player && !player.hidden)) return;
+    cerrarExplorador(false);
+  });
 
-  // Controlador D-Pad maestro (fase capture)
-  document.addEventListener("keydown", function(e){
-    if (isOtherOverlayActive()) return;
-
-    var dir = getDirection(e);
-    var ok = isOkKey(e);
-    var back = isBackKey(e);
-    var active = document.activeElement;
-
-    // 1. Navegación D-Pad dentro del explorador fullscreen
-    if (overlay.classList.contains("open")) {
-      var typing = active === inpSearch && inpSearch && !inpSearch.readOnly;
-
-      if (typing) {
-        if (e.key === "Backspace" || e.keyCode === 8) return;
-        if (dir === "left" || dir === "right") return;
-        if (back) {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          lockSearch();
-          inpSearch.__kfUnlocking = true;
-          inpSearch.blur();
-          setTimeout(function(){
-            inpSearch.__kfUnlocking = false;
-            focusEl(inpSearch);
-          }, 20);
-          return;
-        }
-        if (ok || dir === "down") {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          lockSearch();
-          var gCardsAfter = getGridCards();
-          if (gCardsAfter.length) focusCard(gCardsAfter[0]);
-          else focusEl(btnBack);
-          return;
-        }
-        if (dir === "up") {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          lockSearch();
-          focusEl(btnBack);
-          return;
-        }
-        return;
-      }
-
-      if (back) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        cerrarExplorador(false);
-        return;
-      }
-
-      if (active === inpSearch && inpSearch.readOnly && e.key && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey && e.key !== " " && e.key !== "4") {
-        inpSearch.readOnly = false;
-        return;
-      }
-
-      if (active === inpSearch && ok) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        unlockSearch(true);
-        return;
-      }
-
-      if (ok && active && elGrid.contains(active) && active.closest(".card")) {
-        return;
-      }
-
-      if (ok && (active === btnBack || active === btnSort || active === btnClear)) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        active.click();
-        return;
-      }
-
-      if (!dir) return;
-
-      e.preventDefault();
-      e.stopImmediatePropagation();
-
-      if (!active || !overlay.contains(active)) {
-        var recover = getGridCards();
-        if (recover.length) focusCard(recover[0]);
-        else focusEl(btnBack);
-        return;
-      }
-
-      var cards = getGridCards();
-
-      if (active === btnBack) {
-        if (dir === "right") focusEl(btnSort);
-        else if (dir === "down") focusEl(inpSearch);
-        return;
-      }
-
-      if (active === btnSort) {
-        if (dir === "left") focusEl(btnBack);
-        else if (dir === "down") focusEl(inpSearch);
-        return;
-      }
-
-      if (active === inpSearch) {
-        if (dir === "up") focusEl(btnBack);
-        else if (dir === "down") {
-          if (cards.length) focusCard(cards[0]);
-        } else if (dir === "right") {
-          if (btnClear && btnClear.classList.contains("show")) focusEl(btnClear);
-          else focusEl(btnSort);
-        } else if (dir === "left") {
-          focusEl(btnBack);
-        }
-        return;
-      }
-
-      if (active === btnClear) {
-        if (dir === "left") focusEl(inpSearch);
-        else if (dir === "right" || dir === "up") focusEl(btnSort);
-        else if (dir === "down" && cards.length) focusCard(cards[0]);
-        return;
-      }
-
-      var cardEl = active.closest(".card");
-      if (cardEl && elGrid.contains(cardEl)) {
-        var idx = cards.indexOf(cardEl);
-        if (idx === -1) return;
-        var cols = getGridCols(cards);
-        if (dir === "left") {
-          if (idx > 0) focusCard(cards[idx - 1]);
-        } else if (dir === "right") {
-          if (idx < cards.length - 1) focusCard(cards[idx + 1]);
-        } else if (dir === "down") {
-          if (idx + cols < cards.length) {
-            focusCard(cards[idx + cols]);
-          } else if (Math.floor(idx / cols) < Math.floor((cards.length - 1) / cols)) {
-            focusCard(cards[cards.length - 1]);
-          }
-        } else if (dir === "up") {
-          if (idx >= cols) {
-            focusCard(cards[idx - cols]);
-          } else {
-            focusEl(inpSearch);
-          }
-        }
-        return;
-      }
-      return;
-    }
-
-    // 2. Atajos D-Pad en Home para botones + Ver todo y tarjeta +
-    if (!active) return;
-
-    if (active.classList.contains("kf-head-plus-btn")) {
-      var hSec = active.closest(".section");
-      if (ok) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        active.click();
-        return;
-      }
-      if (dir === "down" && hSec) {
-        var firstHomeCard = hSec.querySelector(".rail .card:not(.kf-rail-extra-hidden)") || hSec.querySelector(".rail .kf-more-card");
-        if (firstHomeCard) {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          focusCard(firstHomeCard);
-        }
-        return;
-      }
-      if (dir === "right" && hSec) {
-        var moreInSec = hSec.querySelector(".rail .kf-more-card");
-        if (moreInSec && moreInSec.offsetParent !== null) {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          focusCard(moreInSec);
-        }
-        return;
-      }
-      if (dir === "up" && hSec) {
-        var navLink = document.querySelector('nav a[href="#' + hSec.id + '"]');
-        if (navLink) {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          focusEl(navLink);
-        }
-        return;
-      }
-      return;
-    }
-
-    if (active.classList.contains("kf-more-card")) {
-      var mSec = active.closest(".section");
-      if (ok) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        active.click();
-        return;
-      }
-      if (dir === "up" && mSec) {
-        var hBtn = mSec.querySelector(".head .kf-head-plus-btn");
-        if (hBtn) {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          focusEl(hBtn);
-          try { hBtn.scrollIntoView({ block: "nearest" }); } catch (err) {}
-        }
-        return;
-      }
-      if (dir === "left" && mSec) {
-        var visCards = mSec.querySelectorAll(".rail .card:not(.kf-rail-extra-hidden)");
-        var lastVis = visCards[visCards.length - 1];
-        if (lastVis) {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          focusCard(lastVis);
-        }
-        return;
-      }
-      if (dir === "right") {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        return;
-      }
-    }
-  }, true);
-
+  var buscarHome = document.getElementById("buscar");
   var catalogo = document.getElementById("catalogo");
-  if (catalogo && typeof MutationObserver !== "undefined") {
-    var obs = new MutationObserver(function(){
-      if (!applying) scheduleAplicar();
-    });
-    obs.observe(catalogo, { childList: true, subtree: true });
+  function syncSearchFlag() {
+    if (!catalogo) return;
+    var hasQ = !!(buscarHome && buscarHome.value && buscarHome.value.trim());
+    catalogo.classList.toggle("kf-searching", hasQ);
+  }
+  if (buscarHome) {
+    buscarHome.addEventListener("input", syncSearchFlag);
+    syncSearchFlag();
   }
 
-  window.kfAbrirExploradorCategoria = abrirExplorador;
-  window.kfCerrarExploradorCategoria = function(){ cerrarExplorador(false); };
+  function crearTarjetaMas(secId, titulo, total) {
+    var extras = total > RAIL_LIMIT ? (total - RAIL_LIMIT) : 0;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "kf-more-card";
+    btn.setAttribute("aria-label", "Ver todo " + titulo);
+    btn.innerHTML =
+      "<div class=\"kf-more-poster\">" +
+        "<div class=\"kf-more-orb\">" +
+          "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"2.6\" stroke-linecap=\"round\">" +
+            "<line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line>" +
+            "<line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line>" +
+          "</svg>" +
+        "</div>" +
+        "<span class=\"kf-more-badge\">" + (extras > 0 ? ("+" + extras + " más") : (total + " títulos")) + "</span>" +
+        "<span class=\"kf-more-sub\">Toca para abrir todo</span>" +
+      "</div>" +
+      "<div class=\"kf-more-label\">Ver todo</div>";
+    btn.addEventListener("click", function() {
+      abrirExplorador(secId, titulo);
+    });
+    return btn;
+  }
 
-  aplicarLimites();
-  setTimeout(aplicarLimites, 700);
-  setTimeout(aplicarLimites, 1800);
+  function decorarSeccion(cfg) {
+    var sec = document.getElementById(cfg.id);
+    if (!sec) return;
+    var head = sec.querySelector(".head");
+    var rail = sec.querySelector(".rail");
+    if (!head || !rail) return;
+
+    var prevMore = rail.querySelector(".kf-more-card");
+    if (prevMore) prevMore.remove();
+
+    var cards = Array.prototype.slice.call(rail.querySelectorAll(".card"));
+    var total = cards.length;
+
+    if (!head.querySelector(".kf-head-left")) {
+      var h2 = head.querySelector("h2");
+      var sm = head.querySelector("small");
+      var left = document.createElement("div");
+      left.className = "kf-head-left";
+      if (h2) left.appendChild(h2);
+      if (sm) left.appendChild(sm);
+      head.appendChild(left);
+    }
+
+    var plusBtn = head.querySelector(".kf-head-plus-btn");
+    if (total === 0) {
+      if (plusBtn) plusBtn.style.display = "none";
+      return;
+    }
+
+    if (!plusBtn) {
+      plusBtn = document.createElement("button");
+      plusBtn.type = "button";
+      plusBtn.className = "kf-head-plus-btn";
+      plusBtn.setAttribute("aria-label", "Ver todo en " + cfg.titulo);
+      plusBtn.innerHTML = "<span class=\"kf-head-plus-ico\">+</span><span>Ver todo</span>";
+      plusBtn.addEventListener("click", function() {
+        abrirExplorador(cfg.id, cfg.titulo);
+      });
+      head.appendChild(plusBtn);
+    }
+    plusBtn.style.display = "inline-flex";
+
+    cards.forEach(function(c, i) {
+      c.classList.toggle("kf-rail-extra-hidden", i >= RAIL_LIMIT);
+    });
+
+    if (total > RAIL_LIMIT) {
+      rail.appendChild(crearTarjetaMas(cfg.id, cfg.titulo, total));
+    }
+  }
+
+  function decorarTodas() {
+    syncSearchFlag();
+    SECCIONES.forEach(decorarSeccion);
+    if (overlay.classList.contains("open") && activeSecId) {
+      var sec = document.getElementById(activeSecId);
+      if (sec) {
+        var cards = Array.prototype.slice.call(sec.querySelectorAll(".rail .card"));
+        baseClones = cards.map(function(c) {
+          var cl = c.cloneNode(true);
+          cl.classList.remove("kf-rail-extra-hidden");
+          cl.style.display = "";
+          return cl;
+        });
+        renderGrid();
+      }
+    }
+  }
+
+  if (typeof window.kfPintarCatalogoSegunPerfil === "function") {
+    var origPintar = window.kfPintarCatalogoSegunPerfil;
+    window.kfPintarCatalogoSegunPerfil = function() {
+      var res = origPintar.apply(this, arguments);
+      setTimeout(decorarTodas, 0);
+      return res;
+    };
+  }
+  if (typeof MutationObserver === "function") {
+    var timer = null;
+    var schedule = function() {
+      clearTimeout(timer);
+      timer = setTimeout(decorarTodas, 60);
+    };
+    SECCIONES.forEach(function(cfg) {
+      var r = document.querySelector("#" + cfg.id + " .rail");
+      if (r) {
+        new MutationObserver(function(muts) {
+          var soloPropio = muts.every(function(m) {
+            return Array.prototype.every.call(m.addedNodes, function(n) { return n.classList && n.classList.contains("kf-more-card"); }) &&
+                   Array.prototype.every.call(m.removedNodes, function(n) { return n.classList && n.classList.contains("kf-more-card"); });
+          });
+          if (!soloPropio) schedule();
+        }).observe(r, { childList: true });
+      }
+    });
+  }
+
+  decorarTodas();
+  setTimeout(decorarTodas, 1500);
 })();
 </script>
 </body></html>
