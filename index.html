@@ -13133,4 +13133,26 @@ body:has(#seccion-3.tv-ch-fs-on) #chat-kikeflix {
   pointer-events: none !important;
 }
 </style>
+  <script id="kf-fix-web-externo">
+(function(){
+  function abrirExterno(url) {
+    try {
+      if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Browser && window.Capacitor.Plugins.Browser.open) {
+        window.Capacitor.Plugins.Browser.open({ url: url });
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+  document.addEventListener('click', function(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="kikeflix-tv-principal.blogspot.com"]') : null;
+    if (!a) return;
+    var url = a.getAttribute('href');
+    if (abrirExterno(url)) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+})();
+</script>
 </body></html>
