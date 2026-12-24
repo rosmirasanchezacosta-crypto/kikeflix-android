@@ -13039,6 +13039,76 @@ setInterval(function() {
     padding: 7px 10px !important;
     font-size: 11.5px !important;
   }
+  /* ===== 13. ORDEN LÓGICO EN MÓVIL: Reproductor -> Buscador -> Categorías -> Lista ===== */
+  #seccion-vip:not([hidden]),
+  #seccion-1:not([hidden]),
+  #seccion-2:not([hidden]),
+  #seccion-3:not([hidden]) {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+
+  #seccion-vip .tv-vip-layout,
+  #seccion-1 .tv-18-layout,
+  #seccion-2 .tv-music-layout,
+  #seccion-3 .tv-ch-workspace {
+    display: contents !important;
+  }
+
+  /* 1. Reproductor arriba */
+  #seccion-vip .tv-vip-player-col,
+  #seccion-1 .tv-18-player-col,
+  #seccion-2 .tv-music-player-col,
+  #seccion-3 .tv-ch-player-pane {
+    order: 1 !important;
+    position: static !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* 2. Buscador / barra */
+  #seccion-vip .tv-vip-toolbar,
+  #seccion-1 .tv-18-toolbar,
+  #seccion-2 .tv-music-toolbar,
+  #seccion-3 .tv-ch-toolbar {
+    order: 2 !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  /* 3. Pestañas de categorías */
+  #seccion-vip .tv-vip-cats,
+  #seccion-1 .tv-18-cats,
+  #seccion-2 .tv-music-cats,
+  #seccion-3 #tv-ch-cats {
+    order: 3 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scrollbar-width: none !important;
+  }
+  #seccion-vip .tv-vip-cats::-webkit-scrollbar,
+  #seccion-1 .tv-18-cats::-webkit-scrollbar,
+  #seccion-2 .tv-music-cats::-webkit-scrollbar,
+  #seccion-3 #tv-ch-cats::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  /* 4. Lista / parrilla de canales */
+  #seccion-vip .tv-vip-list-col,
+  #seccion-1 .tv-18-list-col,
+  #seccion-2 .tv-music-list-col,
+  #seccion-3 .tv-ch-guide-pane {
+    order: 4 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
 }
 </style>
 </body></html>
