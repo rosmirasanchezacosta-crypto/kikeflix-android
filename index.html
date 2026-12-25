@@ -14430,7 +14430,8 @@ body.kf-cat-open #kf-promo-menu {
 </script>
   <style id="kf-sticky-player-mobile">
 @media (max-width: 900px) {
-  html, body {
+  html, body,
+  #seccion-vip, #seccion-1, #seccion-2, #seccion-3 {
     overflow-x: clip !important;
   }
   header.top {
@@ -14439,6 +14440,7 @@ body.kf-cat-open #kf-promo-menu {
 
   /* Solo cuando NO están en pantalla completa */
   body:not(.tv-vip-fs-on) #seccion-vip:not([hidden]),
+  body:not(.tv-18-fs-on) #seccion-1:not([hidden]),
   body:not(.tv-music-fs-on) #seccion-2:not([hidden]),
   #seccion-3:not([hidden]):not(.tv-ch-fs-on) {
     display: flex !important;
@@ -14448,6 +14450,8 @@ body.kf-cat-open #kf-promo-menu {
 
   body:not(.tv-vip-fs-on) #seccion-vip .tv-vip-layout,
   body:not(.tv-vip-fs-on) #seccion-vip .tv-vip-player-col,
+  body:not(.tv-18-fs-on) #seccion-1 .tv-18-layout,
+  body:not(.tv-18-fs-on) #seccion-1 .tv-18-player-col,
   body:not(.tv-music-fs-on) #seccion-2 .tv-music-layout,
   body:not(.tv-music-fs-on) #seccion-2 .tv-music-player-col,
   #seccion-3:not(.tv-ch-fs-on) .tv-ch-workspace,
@@ -14457,6 +14461,7 @@ body.kf-cat-open #kf-promo-menu {
 
   /* 0. SOLO el cuadro del reproductor fijo debajo de la barra superior */
   body:not(.tv-vip-fs-on) #seccion-vip #tv-vip-stage,
+  body:not(.tv-18-fs-on) #seccion-1 #tv-18-stage,
   body:not(.tv-music-fs-on) #seccion-2 #tv-music-stage,
   #seccion-3:not(.tv-ch-fs-on) #tv-ch-video-box {
     order: 0 !important;
@@ -14472,6 +14477,7 @@ body.kf-cat-open #kf-promo-menu {
 
   /* 1. Info / EPG / botones debajo del reproductor (hacen scroll) */
   body:not(.tv-vip-fs-on) #seccion-vip .tv-vip-epg-box,
+  body:not(.tv-18-fs-on) #seccion-1 .tv-18-info-box,
   body:not(.tv-music-fs-on) #seccion-2 .tv-music-info-box,
   #seccion-3:not(.tv-ch-fs-on) .tv-ch-now-bar,
   #seccion-3:not(.tv-ch-fs-on) #tv-ch-epg-detail,
@@ -14484,6 +14490,7 @@ body.kf-cat-open #kf-promo-menu {
 
   /* 2. Barra / buscador */
   body:not(.tv-vip-fs-on) #seccion-vip .tv-vip-toolbar,
+  body:not(.tv-18-fs-on) #seccion-1 .tv-18-toolbar,
   body:not(.tv-music-fs-on) #seccion-2 .tv-music-toolbar,
   #seccion-3:not(.tv-ch-fs-on) .tv-ch-toolbar {
     order: 2 !important;
@@ -14493,6 +14500,7 @@ body.kf-cat-open #kf-promo-menu {
 
   /* 3. Categorías */
   body:not(.tv-vip-fs-on) #seccion-vip .tv-vip-cats,
+  body:not(.tv-18-fs-on) #seccion-1 .tv-18-cats,
   body:not(.tv-music-fs-on) #seccion-2 .tv-music-cats,
   #seccion-3:not(.tv-ch-fs-on) #tv-ch-cats {
     order: 3 !important;
@@ -14502,6 +14510,7 @@ body.kf-cat-open #kf-promo-menu {
 
   /* 4. Lista completa (scroll único y fluido) */
   body:not(.tv-vip-fs-on) #seccion-vip .tv-vip-list-col,
+  body:not(.tv-18-fs-on) #seccion-1 .tv-18-list-col,
   body:not(.tv-music-fs-on) #seccion-2 .tv-music-list-col,
   #seccion-3:not(.tv-ch-fs-on) .tv-ch-guide-pane {
     order: 4 !important;
@@ -14517,7 +14526,6 @@ body.kf-cat-open #kf-promo-menu {
   }
 }
 </style>
-
 <script id="kf-sticky-player-offset">
 (function(){
   if (window._kfStickyTopReady) return;
