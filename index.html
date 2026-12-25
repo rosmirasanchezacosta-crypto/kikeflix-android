@@ -14428,4 +14428,119 @@ body.kf-cat-open #kf-promo-menu {
   leerYSincronizar();
 })();
 </script>
+  <style id="kf-sticky-player-mobile">
+@media (max-width: 900px) {
+  html, body {
+    overflow-x: clip !important;
+  }
+  header.top {
+    z-index: 60 !important;
+  }
+
+  /* Solo cuando NO están en pantalla completa */
+  body:not(.tv-vip-fs-on) #seccion-vip:not([hidden]),
+  body:not(.tv-music-fs-on) #seccion-2:not([hidden]),
+  #seccion-3:not([hidden]):not(.tv-ch-fs-on) {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+
+  body:not(.tv-vip-fs-on) #seccion-vip .tv-vip-layout,
+  body:not(.tv-vip-fs-on) #seccion-vip .tv-vip-player-col,
+  body:not(.tv-music-fs-on) #seccion-2 .tv-music-layout,
+  body:not(.tv-music-fs-on) #seccion-2 .tv-music-player-col,
+  #seccion-3:not(.tv-ch-fs-on) .tv-ch-workspace,
+  #seccion-3:not(.tv-ch-fs-on) .tv-ch-player-pane {
+    display: contents !important;
+  }
+
+  /* 0. SOLO el cuadro del reproductor fijo debajo de la barra superior */
+  body:not(.tv-vip-fs-on) #seccion-vip #tv-vip-stage,
+  body:not(.tv-music-fs-on) #seccion-2 #tv-music-stage,
+  #seccion-3:not(.tv-ch-fs-on) #tv-ch-video-box {
+    order: 0 !important;
+    position: sticky !important;
+    top: var(--kf-top-h, 0px) !important;
+    z-index: 40 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    background: #000 !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.78) !important;
+    border-radius: 10px !important;
+  }
+
+  /* 1. Info / EPG / botones debajo del reproductor (hacen scroll) */
+  body:not(.tv-vip-fs-on) #seccion-vip .tv-vip-epg-box,
+  body:not(.tv-music-fs-on) #seccion-2 .tv-music-info-box,
+  #seccion-3:not(.tv-ch-fs-on) .tv-ch-now-bar,
+  #seccion-3:not(.tv-ch-fs-on) #tv-ch-epg-detail,
+  #seccion-3:not(.tv-ch-fs-on) .tv-ch-pane-actions,
+  #seccion-3:not(.tv-ch-fs-on) .tv-ch-hint {
+    order: 1 !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  /* 2. Barra / buscador */
+  body:not(.tv-vip-fs-on) #seccion-vip .tv-vip-toolbar,
+  body:not(.tv-music-fs-on) #seccion-2 .tv-music-toolbar,
+  #seccion-3:not(.tv-ch-fs-on) .tv-ch-toolbar {
+    order: 2 !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  /* 3. Categorías */
+  body:not(.tv-vip-fs-on) #seccion-vip .tv-vip-cats,
+  body:not(.tv-music-fs-on) #seccion-2 .tv-music-cats,
+  #seccion-3:not(.tv-ch-fs-on) #tv-ch-cats {
+    order: 3 !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  /* 4. Lista completa (scroll único y fluido) */
+  body:not(.tv-vip-fs-on) #seccion-vip .tv-vip-list-col,
+  body:not(.tv-music-fs-on) #seccion-2 .tv-music-list-col,
+  #seccion-3:not(.tv-ch-fs-on) .tv-ch-guide-pane {
+    order: 4 !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+  }
+  #seccion-3:not(.tv-ch-fs-on) #tv-ch-list {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
+</style>
+
+<script id="kf-sticky-player-offset">
+(function(){
+  if (window._kfStickyTopReady) return;
+  window._kfStickyTopReady = true;
+  function actualizarAltoHeader(){
+    var topEl = document.querySelector("header.top");
+    var h = 0;
+    if (topEl) {
+      var st = getComputedStyle(topEl);
+      if (st.position === "sticky" || st.position === "fixed") {
+        h = Math.max(0, Math.round(topEl.getBoundingClientRect().height) - 1);
+      }
+    }
+    document.documentElement.style.setProperty("--kf-top-h", h + "px");
+  }
+  actualizarAltoHeader();
+  window.addEventListener("load", actualizarAltoHeader);
+  window.addEventListener("resize", actualizarAltoHeader);
+  window.addEventListener("orientationchange", function(){ setTimeout(actualizarAltoHeader, 150); });
+  if (window.ResizeObserver) {
+    var topEl = document.querySelector("header.top");
+    if (topEl) new ResizeObserver(actualizarAltoHeader).observe(topEl);
+  }
+})();
+</script>
 </body></html>
